@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ml_model:/app/ml_model
+      - ./backend:/app/backend
+      - ./rag_data:/app/rag_data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TORCH_HOME=/app/model_cache
+    command: python backend/main.py
+
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - api

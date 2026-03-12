@@ -1,0 +1,103 @@
+# Git Configuration
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+
+# ML Models and Data
+*.pth
+*.pt
+*.ckpt
+model_weights/
+checkpoints/
+dataset/
+data/
+*.h5
+*.pkl
+
+# Logs
+logs/
+*.log
+*.logs
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Frontend
+node_modules/
+dist/
+build/
+*.min.js
+*.min.css
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride
+._*
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Audio/Video files (if needed)
+*.wav
+*.mp3
+*.mp4
+*.avi
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
+
+# Cache
+.cache/
+*.cache

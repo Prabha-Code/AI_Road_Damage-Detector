@@ -1,0 +1,524 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --dark-color: #1f2937;
+    --light-color: #f3f4f6;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: calc(var(--border-radius) * 2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ========== HEADER ========== */
+.header {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.header-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.header-content .subtitle {
+    font-size: 1.1em;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+    flex: 1;
+    padding: 40px 30px;
+}
+
+/* ========== UPLOAD SECTION ========== */
+.upload-section {
+    margin-bottom: 40px;
+}
+
+.upload-container h2 {
+    font-size: 1.5em;
+    color: var(--dark-color);
+    margin-bottom: 20px;
+}
+
+.drop-zone {
+    border: 3px dashed var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: 60px 30px;
+    text-align: center;
+    background: var(--light-color);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.drop-zone:hover {
+    border-color: var(--secondary-color);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.drop-zone.drag-over {
+    border-color: var(--secondary-color);
+    background: rgba(37, 99, 235, 0.1);
+    transform: scale(1.02);
+}
+
+.upload-icon {
+    width: 60px;
+    height: 60px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    stroke-width: 1.5;
+}
+
+.drop-zone p {
+    color: var(--dark-color);
+    font-size: 1.1em;
+    margin: 10px 0;
+}
+
+.or-text {
+    color: #999;
+    margin: 20px 0 !important;
+    font-weight: 500;
+}
+
+.analyzeBtn {
+    margin-top: 20px;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+.btn-analyze {
+    background: var(--success-color);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    margin-top: 20px;
+}
+
+.btn-analyze:hover:not(:disabled) {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.btn-analyze:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-secondary {
+    background: var(--dark-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #111827;
+}
+
+.btn-download {
+    background: var(--warning-color);
+    color: white;
+}
+
+.btn-download:hover {
+    background: #d97706;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+/* ========== PROGRESS SECTION ========== */
+.progress-section {
+    text-align: center;
+    padding: 60px 30px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--light-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.progress-section p {
+    font-size: 1.1em;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+/* ========== RESULTS SECTION ========== */
+.results-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 1.2em;
+    color: var(--dark-color);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ========== PREDICTION CARD ========== */
+.damage-type {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    padding: 20px;
+    background: rgba(37, 99, 235, 0.1);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.confidence-bar {
+    width: 100%;
+    height: 30px;
+    background: #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.confidence-text {
+    color: #666;
+    font-size: 0.95em;
+    text-align: center;
+}
+
+/* ========== SEVERITY CARD ========== */
+.severity-meter {
+    padding: 20px;
+    background: var(--light-color);
+    border-radius: 8px;
+}
+
+.severity-level {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.severity-text {
+    text-align: center;
+    color: #666;
+    font-size: 0.95em;
+}
+
+/* ========== RECOMMENDATIONS CARD ========== */
+.priority-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+
+.priority-badge.critical {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--danger-color);
+}
+
+.priority-badge.high {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--warning-color);
+}
+
+.priority-badge.medium {
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--primary-color);
+}
+
+.priority-badge.low {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--success-color);
+}
+
+.action-items {
+    list-style: none;
+}
+
+.action-items li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.action-items li:before {
+    content: "✓";
+    color: var(--success-color);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.action-items li:last-child {
+    border-bottom: none;
+}
+
+/* ========== KNOWLEDGE CARD ========== */
+.knowledge-content {
+    background: var(--light-color);
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.6;
+    color: #333;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.knowledge-content p {
+    margin-bottom: 12px;
+    font-size: 0.95em;
+}
+
+/* ========== PROBABILITIES CARD ========== */
+.probability-chart {
+    display: space-between;
+}
+
+.prob-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.prob-label {
+    min-width: 120px;
+    font-weight: 500;
+    font-size: 0.95em;
+}
+
+.prob-bar {
+    flex: 1;
+    height: 25px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 10px;
+}
+
+.prob-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+}
+
+.prob-value {
+    min-width: 50px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* ========== ERROR SECTION ========== */
+.error-section {
+    text-align: center;
+    padding: 60px 30px;
+}
+
+.error-message {
+    background: rgba(239, 68, 68, 0.1);
+    border: 2px solid var(--danger-color);
+    color: var(--danger-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    font-size: 1.05em;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: var(--light-color);
+    padding: 20px 30px;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.footer p {
+    margin: 5px 0;
+}
+
+.api-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--success-color);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .header-content h1 {
+        font-size: 2em;
+    }
+
+    .drop-zone {
+        padding: 40px 20px;
+    }
+
+    .upload-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .results-container {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .header {
+        padding: 30px 20px;
+    }
+
+    .header-content h1 {
+        font-size: 1.5em;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}

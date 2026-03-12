@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadGuard AI - Road Damage Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">🚧 RoadGuard AI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#uploadSection">Analyze</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#batchSection">Batch</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mapSection">Map</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analyticsSection">Analytics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#issuesSection">Issues</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#historySection">History</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h1>Intelligent Road Damage Detection & Analysis</h1>
+                <p class="lead">Upload road images for AI-powered damage assessment and location tracking</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="row">
+            <!-- Upload Section -->
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📷 Image Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="locationInput" class="form-label">Location (Optional)</label>
+                            <input type="text" class="form-control" id="locationInput"
+                                placeholder="Enter location or coordinates">
+                        </div>
+                        <div class="drop-zone border border-2 border-dashed p-4 text-center" id="dropZone">
+                            <svg class="upload-icon mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="48" height="48">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p class="mb-2">Drag and drop your road image here</p>
+                            <p class="text-muted mb-3">or</p>
+                            <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                            <button class="btn btn-primary" onclick="document.getElementById('imageInput').click()">
+                                Choose File
+                            </button>
+                        </div>
+                        <button class="btn btn-success w-100 mt-3" id="analyzeBtn" onclick="analyzeImage()" disabled>
+                            🔍 Analyze Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>🗺️ Damage Map</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="map" style="height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Batch Section -->
+        <div id="batchSection" class="row mt-4" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📦 Batch Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="batchLocationInput" class="form-label">Location (Optional)</label>
+                            <input type="text" class="form-control" id="batchLocationInput"
+                                placeholder="Enter location for all images">
+                        </div>
+                        <div class="drop-zone border border-2 border-dashed p-4 text-center" id="batchDropZone">
+                            <svg class="upload-icon mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="48" height="48">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p class="mb-2">Drag and drop multiple road images here</p>
+                            <p class="text-muted mb-3">or</p>
+                            <input type="file" id="batchImageInput" accept="image/*" multiple style="display: none;">
+                            <button class="btn btn-primary"
+                                onclick="document.getElementById('batchImageInput').click()">
+                                Choose Files
+                            </button>
+                        </div>
+                        <button class="btn btn-success w-100 mt-3" id="batchAnalyzeBtn" onclick="batchAnalyze()"
+                            disabled>
+                            🔍 Analyze Batch
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analyticsSection" class="row mt-4" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📊 Analytics Dashboard</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <canvas id="damageChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <canvas id="priorityChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="row" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📊 Analysis Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img id="uploadedImage" class="img-fluid rounded" alt="Uploaded image">
+                            </div>
+                            <div class="col-md-6">
+                                <div id="analysisResults"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issues Section -->
+        <div id="issuesSection" class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>🚨 Reported Issues</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">Reported Issues</h5>
+                            <button class="btn btn-outline-primary btn-sm" onclick="exportIssues()">Export
+                                Report</button>
+                        </div>
+                        <div id="issuesList" class="list-group">
+                            <!-- Issues will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div id="historySection" class="row mt-4" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📚 Analysis History</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="historyList" class="list-group">
+                            <!-- History will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
+
+<!-- Results Section -->
+<section id="resultsSection" class="results-section" style="display: none;">
+    <div class="results-container">
+        <!-- Prediction Card -->
+        <div class="card prediction-card">
+            <h3>🔍 Damage Classification</h3>
+            <div class="damage-result">
+                <div class="damage-type" id="damageType"></div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+                <p class="confidence-text" id="confidenceText"></p>
+            </div>
+        </div>
+
+        <!-- Severity Card -->
+        <div class="card severity-card">
+            <h3>⚠️ Severity Assessment</h3>
+            <div class="severity-meter">
+                <div class="severity-level" id="severityLevel"></div>
+                <p class="severity-text" id="severityText"></p>
+            </div>
+        </div>
+
+        <!-- Recommendations Card -->
+        <div class="card recommendations-card">
+            <h3>✅ Repair Recommendations</h3>
+            <div class="priority-badge" id="priorityBadge"></div>
+            <div class="action-items" id="actionItems"></div>
+        </div>
+
+        <!-- Knowledge Base Card -->
+        <div class="card knowledge-card">
+            <h3>📚 Knowledge Base</h3>
+            <div class="knowledge-content" id="knowledgeContent"></div>
+        </div>
+
+        <!-- Class Probabilities Card -->
+        <div class="card probabilities-card">
+            <h3>📊 All Predictions</h3>
+            <div class="probability-chart" id="probabilityChart"></div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="btn btn-secondary" onclick="resetAnalysis()">Analyze Another</button>
+        <button class="btn btn-download" onclick="downloadReport()">Download Report</button>
+    </div>
+</section>
+
+<!-- Error Section -->
+<section id="errorSection" class="error-section" style="display: none;">
+    <div class="error-message" id="errorMessage"></div>
+    <button class="btn btn-primary" onclick="resetAnalysis()">Try Again</button>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>RoadGuard AI v1.0.0 | Computer Vision + RAG Pipeline</p>
+    <p class="api-status">API Status: <span id="apiStatus" class="status-indicator"></span></p>
+</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+
+</html>
